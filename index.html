@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Candy Swap</title>
-<meta name="claude:search" content="Candy Swap is a match-three candy puzzle game: swap neighbouring sweets to line up three or more, make striped, burst and rainbow specials, and clear jelly, crates, licorice locks, cherry drops and collection goals across endless themed worlds with boss levels. It has Easy, Normal and Hard difficulty, hints you can switch on or off, music and lively effects. It is sized for the rabbit r1's 240 by 282 screen with scroll-wheel and side-button controls, and also plays on phones and computers. A candy-shop game in the spirit of Candy Crush and Bejeweled.">
+<meta name="claude:search" content="Candy Swap (Intercambio de Dulces) is a match-three candy puzzle game in English or Spanish: swap neighbouring sweets to line up three or more, make striped, burst and rainbow specials, and clear jelly, crates, licorice locks, cherry drops and collection goals across endless themed worlds with boss levels. It has Easy, Normal and Hard difficulty, hints you can switch on or off, music and lively effects. It is sized for the rabbit r1's 240 by 282 screen with scroll-wheel and side-button controls, and also plays on phones and computers. A candy-shop game in the spirit of Candy Crush and Bejeweled.">
 <meta name="theme-color" content="#5a1238">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Candy Swap">
@@ -33,7 +35,7 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body translate="no" class="notranslate">
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;display:block"></canvas>
 <div id="app" style="position:fixed;inset:0;height:var(--H);display:flex;flex-direction:column">
 
@@ -65,15 +67,15 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 .r1 .bar{height:7px}.r1 .bar em{display:none}.r1 .tk{font-size:10px}
 </style>
 <header id="hud">
- <button id="menuB" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <button id="menuB" aria-label="Menu" data-ta="menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  <div class="lvl"><small id="wT">Strawberry Shore</small><b id="lvT">1</b></div>
  <div id="goals"></div>
- <div class="mv" id="mvBox"><b id="mvT">0</b><small>moves</small></div>
+ <div class="mv" id="mvBox"><b id="mvT">0</b><small data-t="moves">moves</small></div>
  <div class="bar"><i id="barF"></i><span class="tk" id="tk1">★</span><span class="tk" id="tk2">★</span><span class="tk" id="tk3">★</span><em id="scT">0</em></div>
 </header>
 
 <div id="stage" style="flex:1;position:relative">
- <canvas id="cv" aria-label="Game board" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block"></canvas>
+ <canvas id="cv" aria-label="Game board" data-ta="board" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block"></canvas>
 </div>
 
 <style>
@@ -91,7 +93,7 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 .btn.y.glow{animation:glow 1.6s infinite}
 @keyframes glow{50%{box-shadow:0 4px 0 #b88a00,0 0 22px 4px rgba(255,216,77,.6)}}
 .row{display:flex;gap:8px}.row .btn{flex:1}
-#logo{width:100%;height:64px;display:block;margin-top:8px}
+#logo{width:100%;height:64px;display:block;margin-top:8px}#homeDiff{margin-top:10px}.duo .btn{min-width:0;padding:6px 10px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}.duo.two .btn{font-size:clamp(14px,4.2vw,18px)}.duo.two .btn small{font-size:11px}.r1 .duo.two .btn{font-size:12px;padding:4px 5px;min-height:38px}.r1 .duo.two .btn small{display:none}#homeDiff .btn{min-height:40px}
 .wh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 6px;font-size:18px;text-align:left}
 .wh small{font-size:13px;color:var(--lemon);white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -99,7 +101,7 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 .lb small{font-size:10px;color:var(--lemon);letter-spacing:1px;margin-top:4px;min-height:10px}
 .lb.cur{background:var(--lemon);color:#4a1300;animation:glow 1.6s infinite}.lb.cur small{color:#b8336f}
 .lb.boss{box-shadow:inset 0 0 0 3px #ff7ac8}
-.lb.boss::after{content:"BOSS";position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:9px;background:#ff4d9a;color:#fff;border-radius:6px;padding:1px 5px}
+.lb.boss::after{content:attr(data-b);position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:9px;background:#ff4d9a;color:#fff;border-radius:6px;padding:1px 5px}
 .lb:disabled{opacity:.3;cursor:default;animation:none}
 #ovStars{font-size:58px;line-height:1;margin:6px 0}
 #ovStars span{color:rgba(255,255,255,.18);display:inline-block}
@@ -107,7 +109,7 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 #ovStars span:nth-child(2){animation-delay:.3s}#ovStars span:nth-child(3){animation-delay:.6s}
 @keyframes pop{from{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.35)}}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.seg .btn{margin:0;font-size:16px}
+.seg .btn{margin:0;font-size:16px}.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg .btn[aria-pressed=true]{background:var(--lemon);color:#4a1300;box-shadow:0 4px 0 #b88a00}
 .lab{margin:16px 0 0;font-weight:600;text-align:left;font-size:15px;opacity:.85}
 #howL{text-align:left;padding-left:20px;margin:8px 0;font-size:15px}#howL li{margin:5px 0}#howL b{color:var(--lemon)}
@@ -128,33 +130,36 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 <div class="ov" id="home"><div class="card">
  <h1>Candy Swap</h1>
  <canvas id="logo"></canvas>
- <button class="btn y glow" id="playB">Play</button>
- <div class="row"><button class="btn alt" id="setH">Settings</button><button class="btn alt" id="howH">How to play</button></div>
+ <div class="seg" id="homeDiff"><button class="btn alt" data-d="easy" data-t="easy">Easy</button><button class="btn alt" data-d="normal" data-t="normal">Normal</button><button class="btn alt" data-d="hard" data-t="hard">Hard</button></div>
+ <div class="row duo"><button class="btn y glow" id="resL" hidden>Resume</button><button class="btn y glow" id="playB">Play</button></div>
+ <div class="row"><button class="btn alt" id="setH" data-t="settings">Settings</button><button class="btn alt" id="howH" data-t="howto">How to play</button></div>
  <p id="totS"></p>
  <div id="worlds"></div>
 </div></div>
 
 <div class="ov" id="pause" hidden><div class="card">
- <h2>Paused</h2>
- <button class="btn" id="resB">Resume</button>
- <button class="btn alt" id="rstB">Restart level</button>
- <button class="btn alt" id="lvlB">Levels</button>
- <div class="row"><button class="btn alt" id="setB">Settings</button><button class="btn alt" id="howB">How to play</button></div>
+ <h2 data-t="paused">Paused</h2>
+ <button class="btn" id="resB" data-t="resume">Resume</button>
+ <button class="btn alt" id="rstB" data-t="restart">Restart level</button>
+ <button class="btn alt" id="lvlB" data-t="levels">Levels</button>
+ <div class="row"><button class="btn alt" id="setB" data-t="settings">Settings</button><button class="btn alt" id="howB" data-t="howto">How to play</button></div>
 </div></div>
 
 <div class="ov" id="set" hidden><div class="card">
- <h2>Settings</h2>
- <p class="lab">Difficulty</p>
- <div class="seg"><button class="btn alt" data-d="easy">Easy</button><button class="btn alt" data-d="normal">Normal</button><button class="btn alt" data-d="hard">Hard</button></div>
+ <h2 data-t="settings">Settings</h2>
+ <p class="lab" data-t="language">Language</p>
+ <div class="seg two"><button class="btn alt" data-l="en" lang="en">English</button><button class="btn alt" data-l="es" lang="es">Español</button></div>
+ <p class="lab" data-t="difficulty">Difficulty</p>
+ <div class="seg"><button class="btn alt" data-d="easy" data-t="easy">Easy</button><button class="btn alt" data-d="normal" data-t="normal">Normal</button><button class="btn alt" data-d="hard" data-t="hard">Hard</button></div>
  <p id="diffD"></p>
- <p class="lab">Options</p>
+ <p class="lab" data-t="options">Options</p>
  <div class="row"><button class="btn alt" id="hintB">Hints on</button><button class="btn alt" id="sndB">Sound on</button></div>
  <div class="row"><button class="btn alt" id="musB">Music on</button><button class="btn alt" id="vibB">Buzz on</button></div>
- <p class="lab">Progress</p>
- <button class="btn alt" id="rstAll">Reset all levels</button>
- <p id="rstMsg" hidden>This erases every star, best score and unlocked level. Your settings stay.</p>
- <div class="row" id="rstQ" hidden><button class="btn y" id="rstYes">Erase progress</button><button class="btn alt" id="rstNo">Keep it</button></div>
- <button class="btn" id="setX">Done</button>
+ <p class="lab" data-t="progress">Progress</p>
+ <button class="btn alt" id="rstAll" data-t="resetAll">Reset all levels</button>
+ <p id="rstMsg" hidden data-t="resetMsg">This erases every star, best score and unlocked level. Your settings stay.</p>
+ <div class="row" id="rstQ" hidden><button class="btn y" id="rstYes" data-t="erase">Erase progress</button><button class="btn alt" id="rstNo" data-t="keep">Keep it</button></div>
+ <button class="btn" id="setX" data-t="done">Done</button>
 </div></div>
 
 <div class="ov" id="over" hidden><div class="card">
@@ -167,23 +172,9 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 </div></div>
 
 <div class="ov" id="how" hidden><div class="card" id="howCard">
- <h2>How to play</h2>
- <ul id="howL">
-  <li>Swipe a sweet into a neighbour, or tap one and then the other, to line up <b>3 or more</b> of a kind.</li>
-  <li><b>4 in a line</b> makes a striped sweet that clears a whole row or column.</li>
-  <li><b>An L or T shape</b> makes a burst sweet that blasts the 3×3 around it.</li>
-  <li><b>5 in a line</b> makes a rainbow drop. Swap it with any sweet to clear every one of that kind.</li>
-  <li><b>Swap two specials together</b> for giant combos. Two rainbow drops clear the whole board.</li>
-  <li><b>Jelly:</b> match on top of it to clear it. Dark jelly takes two hits.</li>
-  <li><b>Crates:</b> match next to them or blast them. Banded crates take more hits.</li>
-  <li><b>Licorice locks:</b> a locked sweet can't move. Match it once to free it.</li>
-  <li><b>Cherries:</b> bring them down to the bottom of the board to collect them.</li>
-  <li>Every 15th level is a <b>boss</b> with two goals. Beat it to open the next world. Moves left over turn into a sweet finale.</li>
-  <li><b>Settings:</b> pick Easy, Normal or Hard, and turn hints, sound, music and buzz on or off.</li>
-  <li><b>rabbit r1:</b> the wheel moves the cursor, the side button picks a sweet, the wheel picks a direction, the side button swaps. Hold the side button to pause. Touch works too.</li>
-  <li><b>Keyboard:</b> arrows move, Enter picks, then an arrow swaps. Esc pauses.</li>
- </ul>
- <button class="btn" id="howX">Got it</button>
+ <h2 data-t="howto">How to play</h2>
+ <ul id="howL"></ul>
+ <button class="btn" id="howX" data-t="gotit">Got it</button>
 </div></div>
 
 <div id="toast" hidden></div>
@@ -207,7 +198,7 @@ const WORLDS=[
  {n:'Licorice Lagoon',bg:['#2f8f9a','#164c5a','#0a2a33'],t:['#2a6570','#33737e'],e:'#061d24'}];
 const ROMAN=['','II','III','IV','V','VI','VII','VIII','IX','X'];
 const worldOf=n=>Math.floor((n-1)/15),WT=wi=>WORLDS[wi%WORLDS.length];
-const worldName=wi=>WT(wi).n+(wi>=WORLDS.length?' '+(ROMAN[Math.floor(wi/WORLDS.length)]||'+'):'');
+const worldName=wi=>tr('worlds')[wi%WORLDS.length]+(wi>=WORLDS.length?' '+(ROMAN[Math.floor(wi/WORLDS.length)]||'+'):'');
 const DIFF={easy:{mv:1.4,tg:.8,blk:.6,desc:'More moves, lower score targets and fewer blockers.'},normal:{mv:1,tg:1,blk:1,desc:'The standard challenge.'},hard:{mv:.82,tg:1.2,blk:1.3,desc:'Fewer moves, higher targets, six kinds of sweet and more blockers.'}};
 const MASKS=[
  ['........','........','........','........','........','........','........','........'],
@@ -222,13 +213,46 @@ const MASKS=[
  ['........','........','........','..####..','........','........','........','........'],
  ['###..###','##....##','#......#','........','........','........','........','........'],
  ['###..###','##....##','#......#','........','........','#......#','##....##','###..###']];
-let COMPACT=false,dpr=1,W=0,H=0,S=40,ox=0,oy=0,L=null,g=[],cell=[],crate=[],jelly=[],lockG=[],exitRow=[],score=0,moves=0,cascade=0,busy=false,state='home',sel=null,cursor={r:4,c:3},cursorOn=false,hwSel=false,hwDir=-1,hint=null,idle=0,extraUsed=false,jellyLeft=0,crateLeft=0,lockLeft=0,col={},dropGot=0,dropSpawned=0,uid=0,last=performance.now(),time=0,lvNum=1,drag=null,kb=false,howFrom='home',setFrom='home',gen=0,shake=0,banner=null,theme=WORLDS[0];
+let live=false,COMPACT=false,dpr=1,W=0,H=0,S=40,ox=0,oy=0,L=null,g=[],cell=[],crate=[],jelly=[],lockG=[],exitRow=[],score=0,moves=0,cascade=0,busy=false,state='home',sel=null,cursor={r:4,c:3},cursorOn=false,hwSel=false,hwDir=-1,hint=null,idle=0,extraUsed=false,jellyLeft=0,crateLeft=0,lockLeft=0,col={},dropGot=0,dropSpawned=0,uid=0,last=performance.now(),time=0,lvNum=1,drag=null,kb=false,howFrom='home',setFrom='home',gen=0,shake=0,banner=null,theme=WORLDS[0];
 const dying=[],parts=[],fxs=[],floats=[],doomed=new Set,spq=[],crateHit=new Set,jellyHit=new Set,lockHit=new Set,cache=new Map,bokeh=[];
-let SAVE={u:1,st:{},hi:{},snd:1,mus:1,vib:1,hint:1,diff:'normal'};
+let SAVE={snd:1,mus:1,vib:1,hint:1,diff:'normal',lang:/^es\b/i.test(navigator.language||'')?'es':'en'};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)SAVE=Object.assign(SAVE,o)}catch(e){}
-if(!DIFF[SAVE.diff])SAVE.diff='normal';
+function fixSave(o){if(!DIFF[o.diff])o.diff='normal';if(!o.prog||typeof o.prog!=='object'){o.prog={};if((o.u||1)>1||Object.keys(o.st||{}).length)o.prog[o.diff]={u:o.u||1,st:o.st||{},hi:o.hi||{}}}
+ for(const d in DIFF){const q=o.prog[d]||(o.prog[d]={});q.u=Math.max(1,q.u|0);q.st=q.st||{};q.hi=q.hi||{}}delete o.u;delete o.st;delete o.hi;return o}
+const P=(d=SAVE.diff)=>SAVE.prog[d],totU=o=>Object.values(o.prog).reduce((a,q)=>a+q.u,0);
+fixSave(SAVE);if(SAVE.lang!=='es')SAVE.lang='en';
+const I18N={
+en:{menu:'Menu',board:'Game board',moves:'moves',lv:'Lv ',goal:'Goal ',level:'Level ',boss:'Boss · ',bossTag:'BOSS',play:'Play',playLevel:n=>`Play level ${n}`,resumeLevel:n=>`Resume level ${n}`,resumed:'Back in the game!',settings:'Settings',howto:'How to play',paused:'Paused',resume:'Resume',restart:'Restart level',levels:'Levels',language:'Language',difficulty:'Difficulty',options:'Options',progress:'Progress',
+ easy:'Easy',normal:'Normal',hard:'Hard',dEasy:'More moves, lower score targets and fewer blockers. Has its own level progress.',dNormal:'The standard challenge. Has its own level progress.',dHard:'Fewer moves, higher targets, six kinds of sweet and more blockers. Has its own level progress.',
+ hintOn:'Hints on',hintOff:'Hints off',sndOn:'Sound on',sndOff:'Sound off',musOn:'Music on',musOff:'Music off',vibOn:'Buzz on',vibOff:'Buzz off',
+ resetAll:'Reset all levels',resetMsg:'This erases every star, best score and unlocked level on all three difficulties. Your settings stay.',erase:'Erase progress',keep:'Keep it',done:'Done',gotit:'Got it',
+ locked:'Locked',stars:(t,b)=>`${t} stars · best scores total ${b}`,endless:'Endless levels across eight sweet worlds.',
+ worlds:['Strawberry Shore','Lemon Grove','Mint Meadow','Blueberry Bay','Grape Gardens','Cocoa Canyon','Cotton Cloud','Licorice Lagoon'],
+ gScore:x=>`Score ${x}`,gJelly:'clear the jelly',gCrate:'break the crates',gCollect:'collect the sweets',gDrop:n=>`drop ${n} cherries`,and:' and ',inMoves:n=>` in ${n} moves`,
+ tutorial:'Swipe a sweet into its neighbour to make 3 in a row',cheer:{2:'Yum!',4:'Tasty!',6:'Sugar rush!',8:'Sweet storm!',11:'Unstoppable!'},quake:'Sugar quake!',shuffle:'No moves! Shuffle!',finale:'Sweet finale!',five:'5 moves left!',lockedMsg:'Locked sweets need a match to break free',
+ newDiff:'This level finishes on its old difficulty. Your next level uses the new one and its own progress.',erased:'All progress erased. Back to level 1.',
+ bossBeaten:'Boss beaten!',wins:['Level complete!','Delicious work!','Sweet victory!'],welcome:w=>` Welcome to ${w}!`,winScore:(s,b)=>`Score ${s} · best ${b}.`,next:'Next level',replay:'Replay',
+ outMoves:'Out of moves',short:x=>`${x} points short`,jLeft:n=>`${n} jelly left`,cLeft:n=>`${n} crate${n===1?'':'s'} left`,sLeft:n=>`${n} sweets to collect`,dLeft:n=>`${n} cherr${n===1?'y':'ies'} to drop`,soClose:(p,s)=>`So close: ${p}. Score ${s}.`,plus5:'+5 moves',again:'Try again',
+ how:['Swipe a sweet into a neighbour, or tap one and then the other, to line up <b>3 or more</b> of a kind.','<b>4 in a line</b> makes a striped sweet that clears a whole row or column.','<b>An L or T shape</b> makes a burst sweet that blasts the 3×3 around it.','<b>5 in a line</b> makes a rainbow drop. Swap it with any sweet to clear every one of that kind.','<b>Swap two specials together</b> for giant combos. Two rainbow drops clear the whole board.','<b>Jelly:</b> match on top of it to clear it. Dark jelly takes two hits.','<b>Crates:</b> match next to them or blast them. Banded crates take more hits.','<b>Licorice locks:</b> a locked sweet can\'t move. Match it once to free it.','<b>Cherries:</b> bring them down to the bottom of the board to collect them.','Every 15th level is a <b>boss</b> with two goals. Beat it to open the next world. Moves left over turn into a sweet finale.','<b>Difficulty:</b> Easy, Normal and Hard each keep their own levels, stars and best scores. Beating a level on one difficulty only unlocks the next level on that difficulty.','<b>Settings:</b> choose English or Spanish, pick Easy, Normal or Hard, and turn hints, sound, music and buzz on or off.','<b>rabbit r1:</b> the wheel moves the cursor, the side button picks a sweet, the wheel picks a direction, the side button swaps. Hold the side button to pause. Touch works too.','<b>Keyboard:</b> arrows move, Enter picks, then an arrow swaps. Esc pauses.']},
+es:{menu:'Menú',board:'Tablero de juego',moves:'jugadas',lv:'Nv ',goal:'Meta ',level:'Nivel ',boss:'Jefe · ',bossTag:'JEFE',play:'Jugar',playLevel:n=>`Jugar nivel ${n}`,resumeLevel:n=>`Continuar nivel ${n}`,resumed:'¡De vuelta al juego!',settings:'Ajustes',howto:'Cómo jugar',paused:'En pausa',resume:'Continuar',restart:'Reiniciar nivel',levels:'Niveles',language:'Idioma',difficulty:'Dificultad',options:'Opciones',progress:'Progreso',
+ easy:'Fácil',normal:'Normal',hard:'Difícil',dEasy:'Más jugadas, metas de puntos más bajas y menos obstáculos. Tiene su propio progreso de niveles.',dNormal:'El desafío estándar. Tiene su propio progreso de niveles.',dHard:'Menos jugadas, metas más altas, seis tipos de dulce y más obstáculos. Tiene su propio progreso de niveles.',
+ hintOn:'Pistas: sí',hintOff:'Pistas: no',sndOn:'Sonido: sí',sndOff:'Sonido: no',musOn:'Música: sí',musOff:'Música: no',vibOn:'Vibración: sí',vibOff:'Vibración: no',
+ resetAll:'Reiniciar todos los niveles',resetMsg:'Esto borra todas las estrellas, mejores puntuaciones y niveles desbloqueados en las tres dificultades. Tus ajustes se mantienen.',erase:'Borrar progreso',keep:'Conservarlo',done:'Listo',gotit:'¡Entendido!',
+ locked:'Bloqueado',stars:(t,b)=>`${t} estrellas · récords suman ${b}`,endless:'Niveles sin fin en ocho mundos dulces.',
+ worlds:['Costa Fresa','Bosque de Limón','Prado de Menta','Bahía Arándano','Jardín de Uvas','Cañón de Cacao','Nube de Algodón','Laguna de Regaliz'],
+ gScore:x=>`Consigue ${x} puntos`,gJelly:'limpia la gelatina',gCrate:'rompe las cajas',gCollect:'recoge los dulces',gDrop:n=>`baja ${n} cerezas`,and:' y ',inMoves:n=>` en ${n} jugadas`,
+ tutorial:'Desliza un dulce hacia su vecino para hacer 3 en línea',cheer:{2:'¡Ñam!',4:'¡Sabroso!',6:'¡Subidón de azúcar!',8:'¡Tormenta dulce!',11:'¡Imparable!'},quake:'¡Terremoto dulce!',shuffle:'¡Sin jugadas! ¡A mezclar!',finale:'¡Gran final dulce!',five:'¡Quedan 5 jugadas!',lockedMsg:'Los dulces bloqueados necesitan una combinación para liberarse',
+ newDiff:'Este nivel termina en su dificultad anterior. El próximo usa la nueva y su propio progreso.',erased:'Progreso borrado. De vuelta al nivel 1.',
+ bossBeaten:'¡Jefe derrotado!',wins:['¡Nivel superado!','¡Trabajo delicioso!','¡Dulce victoria!'],welcome:w=>` ¡Bienvenido a ${w}!`,winScore:(s,b)=>`Puntos ${s} · récord ${b}.`,next:'Siguiente nivel',replay:'Repetir',
+ outMoves:'Sin jugadas',short:x=>`faltan ${x} puntos`,jLeft:n=>`${n} de gelatina por limpiar`,cLeft:n=>`${n} caja${n===1?'':'s'} por romper`,sLeft:n=>`${n} dulces por recoger`,dLeft:n=>`${n} cereza${n===1?'':'s'} por bajar`,soClose:(p,s)=>`¡Casi! ${p[0].toUpperCase()+p.slice(1)}. Puntos ${s}.`,plus5:'+5 jugadas',again:'Reintentar',
+ how:['Desliza un dulce hacia un vecino, o toca uno y luego el otro, para alinear <b>3 o más</b> iguales.','<b>4 en línea</b> crea un dulce rayado que limpia una fila o columna entera.','<b>Una forma de L o T</b> crea un dulce explosivo que hace estallar el área de 3×3 a su alrededor.','<b>5 en línea</b> crea una gota arcoíris. Intercámbiala con cualquier dulce para eliminar todos los de ese tipo.','<b>Intercambia dos especiales</b> para combos gigantes. Dos gotas arcoíris limpian todo el tablero.','<b>Gelatina:</b> haz combinaciones encima para limpiarla. La gelatina oscura necesita dos golpes.','<b>Cajas:</b> haz combinaciones al lado o hazlas estallar. Las cajas con bandas necesitan más golpes.','<b>Candados de regaliz:</b> un dulce bloqueado no se mueve. Combínalo una vez para liberarlo.','<b>Cerezas:</b> bájalas hasta el fondo del tablero para recogerlas.','Cada 15 niveles hay un <b>jefe</b> con dos metas. Derrótalo para abrir el siguiente mundo. Las jugadas que sobren se convierten en un gran final dulce.','<b>Dificultad:</b> Fácil, Normal y Difícil guardan cada una sus propios niveles, estrellas y récords. Superar un nivel en una dificultad solo desbloquea el siguiente nivel en esa dificultad.','<b>Ajustes:</b> elige inglés o español, Fácil, Normal o Difícil, y activa o desactiva pistas, sonido, música y vibración.','<b>rabbit r1:</b> la rueda mueve el cursor, el botón lateral elige un dulce, la rueda elige una dirección y el botón lateral intercambia. Mantén pulsado el botón lateral para pausar. También funciona la pantalla táctil.','<b>Teclado:</b> las flechas mueven, Intro elige y luego una flecha intercambia. Esc pausa.']}};
+const tr=(k,...a)=>{const v=(I18N[SAVE.lang]||I18N.en)[k];return typeof v==='function'?v(...a):v};
+function applyLang(){const L2=SAVE.lang;root.lang=L2;const m=document.querySelector('meta[http-equiv=Content-Language]');if(m)m.content=L2;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ta)));
+ $('howL').innerHTML=tr('how').map(x=>`<li>${x}</li>`).join('')}
+
 function persist(){const js=JSON.stringify(SAVE);try{localStorage.setItem(KEY,js)}catch(e){}try{const cs=window.creationStorage;if(cs&&cs.plain&&cs.plain.setItem)cs.plain.setItem(KEY,btoa(js))}catch(e){}}
-try{const cs=window.creationStorage;if(cs&&cs.plain&&cs.plain.getItem)Promise.resolve(cs.plain.getItem(KEY)).then(v=>{if(!v)return;const o=JSON.parse(atob(v));if((o.u||1)>SAVE.u){SAVE=Object.assign(SAVE,o);persist();if(state==='home')renderHome()}}).catch(()=>{})}catch(e){}
+try{const cs=window.creationStorage;if(cs&&cs.plain&&cs.plain.getItem)Promise.resolve(cs.plain.getItem(KEY)).then(v=>{if(!v)return;const o=JSON.parse(atob(v));fixSave(o);if(totU(o)>totU(SAVE)){SAVE.prog=o.prog;persist();if(state==='home')renderHome()}}).catch(()=>{})}catch(e){}
 
 /* ---------- levels ---------- */
 function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -245,7 +269,7 @@ function makeLevel(n){
  const mask=n<3?MASKS[0]:pick(MASKS.slice(0,Math.min(MASKS.length,4+Math.floor(n/4))));
  const ex=[];for(let c=0;c<C;c++){ex[c]=-1;for(let r=0;r<R;r++)if(mask[r][c]==='.')ex[c]=r}
  const play=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(mask[r][c]==='.')play.push([r,c]);
- const Lv={n,boss,need,K,mask,ex,crates:[],jelly:[],locks:[],col:{},drop:0,moves:20,t:[0,0,0]},taken=new Set;
+ const Lv={n,diff:SAVE.diff,boss,need,K,mask,ex,crates:[],jelly:[],locks:[],col:{},drop:0,moves:20,t:[0,0,0]},taken=new Set;
  const sym=(count,ok,fn)=>{let placed=0;count=Math.round(count);for(const[r,c]of shuf(play.filter(([r,c])=>c<4))){if(placed>=count)break;for(const cc of[c,7-c])if(mask[r][cc]==='.'&&ok(r,cc)&&!taken.has(r*C+cc)){taken.add(r*C+cc);fn(r,cc);placed++}}};
  const crOK=(r,c)=>r>=2&&r<ex[c];
  if(has('crate'))sym(Math.min(24,6+Math.floor(n*.4))*D.blk,crOK,(r,c)=>Lv.crates.push([r,c,1+(n>13&&rnd()<.35?1:0)+(n>=35&&rnd()<.25?1:0)]));
@@ -261,13 +285,13 @@ function makeLevel(n){
  const per=(has('score')?170+130*d:120+90*d)*D.tg,r50=x=>Math.round(x/50)*50;
  Lv.t=has('score')?[r50(Lv.moves*per),r50(Lv.moves*per*1.45),r50(Lv.moves*per*1.9)]:[r50(Lv.moves*60),r50(Lv.moves*per),r50(Lv.moves*per*1.7)];
  return Lv}
-function goalText(){const p=[];if(L.need.includes('score'))p.push(`Score ${fmt(L.t[0])}`);if(L.need.includes('jelly'))p.push('clear the jelly');if(L.need.includes('crate'))p.push('break the crates');if(L.need.includes('collect'))p.push('collect the sweets');if(L.need.includes('drop'))p.push(`drop ${L.drop} cherries`);const s=p.join(' and ');return s[0].toUpperCase()+s.slice(1)+` in ${L.moves} moves`}
+function goalText(){const p=[];if(L.need.includes('score'))p.push(tr('gScore',fmt(L.t[0])));if(L.need.includes('jelly'))p.push(tr('gJelly'));if(L.need.includes('crate'))p.push(tr('gCrate'));if(L.need.includes('collect'))p.push(tr('gCollect'));if(L.need.includes('drop'))p.push(tr('gDrop',L.drop));const s=p.join(tr('and'));return s[0].toUpperCase()+s.slice(1)+tr('inMoves',L.moves)}
 
 /* ---------- board helpers ---------- */
 const inb=(r,c)=>r>=0&&r<R&&c>=0&&c<C,isPlay=(r,c)=>inb(r,c)&&cell[r][c]===1,hold=(r,c)=>isPlay(r,c)&&!crate[r][c];
 const movable=(r,c)=>hold(r,c)&&g[r][c]&&!lockG[r][c];
 const rk=()=>Math.floor(Math.random()*L.K),nc=(k,s,x,y)=>({k,s,x,y,vy:0,id:++uid,born:0,die:0,land:0});
-const grid=v=>Array.from({length:R},()=>Array(C).fill(v)),fmt=n=>Math.round(n).toLocaleString('en-US');
+const grid=v=>Array.from({length:R},()=>Array(C).fill(v)),fmt=n=>{const t=Math.round(n).toLocaleString('en-US');return SAVE.lang==='es'?t.replace(/,/g,'.'):t};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function eachCell(f){for(let r=0;r<R;r++)for(let c=0;c<C;c++)f(r,c)}
 function settled(){for(let r=0;r<R;r++)for(let c=0;c<C;c++){const d=g[r][c];if(d&&(Math.abs(d.x-c)>.002||Math.abs(d.y-r)>.002))return false}return!dying.length}
@@ -278,7 +302,7 @@ function spawnK(){if(L.drop&&dropSpawned<L.drop){const on=cherries();if(on===0||
 function applyTheme(wi){theme=WT(wi);root.style.setProperty('--b1',theme.bg[0]);root.style.setProperty('--b2',theme.bg[1]);root.style.setProperty('--b3',theme.bg[2]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme.bg[1];if(sw)buildScene()}
 
 function startLevel(n){
- gen++;lvNum=n;L=makeLevel(n);applyTheme(worldOf(n));
+ gen++;lvNum=n;live=true;L=makeLevel(n);applyTheme(worldOf(n));
  cell=grid(0);crate=grid(0);jelly=grid(0);lockG=grid(0);g=grid(null);exitRow=L.ex;
  eachCell((r,c)=>cell[r][c]=L.mask[r][c]==='.'?1:0);
  L.crates.forEach(([r,c,h])=>crate[r][c]=h);L.jelly.forEach(([r,c,h])=>jelly[r][c]=h);L.locks.forEach(([r,c])=>lockG[r][c]=1);
@@ -289,8 +313,8 @@ function startLevel(n){
  if(L.drop){const cs=[];for(let c=0;c<C;c++)for(let r=0;r<R;r++)if(hold(r,c)&&!lockG[r][c]&&r<exitRow[c]){cs.push([r,c]);break}if(cs.length){const[r,c]=cs[Math.floor(Math.random()*cs.length)];g[r][c].k=-2;dropSpawned=1}}
  if(!hold(cursor.r,cursor.c))stepCursor(1);
  buildBoard();state='play';showOv(null);buildGoals();hud();
- banner={t:0,dur:2.6,l1:(L.boss?'Boss · ':'')+'Level '+n,l2:worldName(worldOf(n)),l3:goalText()};
- if(n===1)setTimeout(()=>{if(lvNum===1&&state==='play')toast('Swipe a sweet into its neighbour to make 3 in a row',3500)},2400);
+ banner={t:0,dur:2.6,l1:(L.boss?tr('boss'):'')+tr('level')+n,l2:worldName(worldOf(n)),l3:goalText()};
+ if(n===1)setTimeout(()=>{if(lvNum===1&&state==='play')toast(tr('tutorial'),3500)},2400);
  busy=true;sfx('start');const gg=gen;waitSettle().then(()=>{if(gg===gen)busy=false})}
 
 function findRuns(){const runs=[];
@@ -346,27 +370,28 @@ function gravity(){const spawn=Array(C).fill(0);let changed=true,guard=0;
   for(let c=0;c<C;c++)for(let r=R-1;r>=0;r--){if(!hold(r,c)||g[r][c])continue;let rr=r-1,found=false,blocked=false;
    for(;rr>=0;rr--){if(!cell[rr][c])continue;if(crate[rr][c]||lockG[rr][c]){blocked=true;break}if(g[rr][c]){found=true;break}}
    if(found){g[r][c]=g[rr][c];g[rr][c]=null;changed=true}else if(!blocked){spawn[c]++;g[r][c]=nc(spawnK(),null,c,-spawn[c]);changed=true}}
-  if(!changed)for(let r=R-1;r>0&&!changed;r--)for(let c=0;c<C&&!changed;c++){if(!hold(r,c)||g[r][c])continue;for(const dc of[-1,1]){const x=c+dc;if(hold(r-1,x)&&g[r-1][x]&&!lockG[r-1][x]){g[r][c]=g[r-1][x];g[r-1][x]=null;changed=true;break}}}}}
+  if(!changed)for(let r=R-1;r>0&&!changed;r--)for(let c=0;c<C&&!changed;c++){if(!hold(r,c)||g[r][c])continue;for(const dc of[-1,1]){const x=c+dc;if(hold(r-1,x)&&g[r-1][x]&&!lockG[r-1][x]){g[r][c]=g[r-1][x];g[r-1][x]=null;changed=true;break}}}}
+ eachCell((r,c)=>{if(hold(r,c)&&!g[r][c]){const d=nc(spawnK(),null,c,r);d.born=1;g[r][c]=d;sprinkle(c+.5,r+.5,6,'#ffffff',4)}})}
 function collectCherries(){let n=0;for(let c=0;c<C;c++){const r=exitRow[c];if(r<0)continue;const d=g[r][c];if(d&&d.k===-2&&Math.abs(d.y-r)<.01){g[r][c]=null;d.die=0;dying.push(d);dropGot++;n++;score+=1000;floats.push({x:c+.5,y:r,txt:'+1,000',life:1.2});sprinkle(c+.5,r+.5,14,'#ff3355',7);bumpChip('drop');sfx('cheer');vib(40)}}if(n)hud();return n}
 async function settleBoard(){gravity();await waitSettle();while(collectCherries()){await waitSettle();gravity();await waitSettle()}}
-const CHEER={2:'Yum!',4:'Tasty!',6:'Sugar rush!',8:'Sweet storm!',11:'Unstoppable!'};
+
 async function resolve(prefer,pre){cascade=0;
  if(pre){await flush();await settleBoard();cascade++}
  for(let i=0;i<80;i++){const cr=matchStep(i===0&&!pre?prefer:[]);if(!cr)break;await flush();
   for(const x of cr){const d=nc(x.k,x.s,x.c,x.r);d.born=1;g[x.r][x.c]=d;sprinkle(x.c+.5,x.r+.5,10,'#ffffff',6);fxs.push({t:'ring',r:x.r,c:x.c,rad:0,life:1})}if(cr.length)sfx('make');
-  await settleBoard();cascade++;if(CHEER[cascade]){floats.push({x:C/2,y:R/2,txt:CHEER[cascade],life:1.4,big:1});sfx('cheer');shake=Math.max(shake,.4)}}
+  await settleBoard();cascade++;if(tr('cheer')[cascade]){floats.push({x:C/2,y:R/2,txt:tr('cheer')[cascade],life:1.4,big:1});sfx('cheer');shake=Math.max(shake,.4)}}
  hud()}
 async function doCombo(A,pa,B,pb){vib([20,30,40]);
  const rb=A.s==='r'?[A,pa,B]:B.s==='r'?[B,pb,A]:null;
  if(rb){const[Rb,pr,O]=rb;Rb.s=null;sfx('rainbow');
-  if(O.s==='r'){O.s=null;fxs.push({t:'flash',life:1.5});shake=1.6;floats.push({x:C/2,y:R/2,txt:'Sugar quake!',life:1.6,big:1});eachCell((r,c)=>hit(r,c));return}
+  if(O.s==='r'){O.s=null;fxs.push({t:'flash',life:1.5});shake=1.6;floats.push({x:C/2,y:R/2,txt:tr('quake'),life:1.6,big:1});eachCell((r,c)=>hit(r,c));return}
   const k=O.k>=0?O.k:mostCommon();if(O.s){const t=O.s;eachCell((r,c)=>{const d=g[r][c];if(d&&d.k===k&&!d.s&&!lockG[r][c]){d.s=t==='b'?'b':(Math.random()<.5?'h':'v');d.born=1}});sfx('make');await wait(420)}
   hit(pr.r,pr.c);colorBlast(k,pr.r,pr.c);return}
  const lines=[A,B].filter(d=>d.s==='h'||d.s==='v').length,{r,c}=pa;A.s=B.s=null;hit(pa.r,pa.c);hit(pb.r,pb.c);
  if(lines===2){sfx('line');rowBlast(r);colBlast(c);shake=.8}else if(lines===1){sfx('line');sfx('bomb');for(let d=-1;d<=1;d++){rowBlast(r+d);colBlast(c+d)}shake=1.2}else{sfx('bomb');boxBlast(r,c,2);shake=1.3}}
 async function trySwap(a,b){
  if(busy||state!=='play'||Math.abs(a.r-b.r)+Math.abs(a.c-b.c)!==1)return;
- if(!movable(a.r,a.c)||!movable(b.r,b.c)){if(isPlay(a.r,a.c)&&lockG[a.r][a.c]||isPlay(b.r,b.c)&&lockG[b.r][b.c]){sfx('no');toast('Locked sweets need a match to break free',1500)}return}
+ if(!movable(a.r,a.c)||!movable(b.r,b.c)){if(isPlay(a.r,a.c)&&lockG[a.r][a.c]||isPlay(b.r,b.c)&&lockG[b.r][b.c]){sfx('no');toast(tr('lockedMsg'),1500)}return}
  const A=g[a.r][a.c],B=g[b.r][b.c];
  busy=true;sel=null;hint=null;hwSel=false;hwDir=-1;idle=0;
  g[a.r][a.c]=B;g[b.r][b.c]=A;sfx('swap');await waitSettle();
@@ -377,32 +402,32 @@ async function trySwap(a,b){
  await afterMove();busy=false;idle=0}
 function goalMet(){const n=L.need;if(n.includes('score'))return false;
  return(!n.includes('jelly')||jellyLeft<=0)&&(!n.includes('crate')||crateLeft<=0)&&(!n.includes('collect')||Object.values(col).every(v=>v<=0))&&(!n.includes('drop')||dropGot>=L.drop)}
-async function shuffle(){toast('No moves left, shuffling',1600);const pos=[],cs=[];eachCell((r,c)=>{const d=g[r][c];if(movable(r,c)&&d.k!==-2){pos.push([r,c]);cs.push(d)}});
+async function shuffle(){floats.push({x:C/2,y:R/2,txt:tr('shuffle'),life:1.6,big:1});sfx('rainbow');shake=.5;await wait(700);const pos=[],cs=[];eachCell((r,c)=>{const d=g[r][c];if(movable(r,c)&&d.k!==-2){pos.push([r,c]);cs.push(d)}});
  for(let t=0;t<120;t++){for(let i=cs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cs[i],cs[j]]=[cs[j],cs[i]]}
   if(t>60)cs.forEach(d=>{if(!d.s&&d.k>=0)d.k=rk()});pos.forEach(([r,c],i)=>g[r][c]=cs[i]);if(!findRuns().length&&findMove())break}
- await waitSettle()}
-async function finale(){floats.push({x:C/2,y:R/2,txt:'Sweet finale!',life:1.6,big:1});sfx('cheer');await wait(600);
+ cs.forEach(d=>d.born=.8);await waitSettle()}
+async function finale(){floats.push({x:C/2,y:R/2,txt:tr('finale'),life:1.6,big:1});sfx('cheer');await wait(600);
  while(moves>0){const cand=[];eachCell((r,c)=>{const d=g[r][c];if(d&&!d.s&&d.k>=0&&!lockG[r][c])cand.push([d,r,c])});if(!cand.length)break;
   const[d,r,c]=cand[Math.floor(Math.random()*cand.length)];d.s=Math.random()<.5?'h':'v';d.born=1;sprinkle(c+.5,r+.5,8,'#ffd84d',6);moves--;score+=100;sfx('tick');hud();await wait(COMPACT?80:110)}
  for(let k=0;k<4;k++){let any=false;eachCell((r,c)=>{if(g[r][c]&&g[r][c].s){hit(r,c);any=true}});if(!any)break;await resolve([],true)}}
 async function afterMove(){
  if(goalMet()){busy=true;await finale();return win()}
  if(moves<=0){if(L.need.includes('score')&&score>=L.t[0])return win();return lose()}
- if(moves===5){toast('5 moves left!',1400)}
+ if(moves===5){toast(tr('five'),1400)}
  if(!findMove())await shuffle()}
 function starsFor(){const t=L.t;return L.need.includes('score')?(score>=t[2]?3:score>=t[1]?2:1):1+(score>=t[1])+(score>=t[2])}
 function confetti(n){for(let i=0;i<n;i++)parts.push({x:(-ox+Math.random()*W)/S,y:(-oy-Math.random()*H*.4)/S,vx:(Math.random()-.5)*3,vy:Math.random()*3,life:2.2,col:i%7===6?'#ffffff':PAL[i%6][0],z:.14+Math.random()*.08,cf:Math.random()*TAU})}
-function win(){state='over';const st=starsFor(),n=lvNum;SAVE.st[n]=Math.max(SAVE.st[n]||0,st);SAVE.hi[n]=Math.max(SAVE.hi[n]||0,score);SAVE.u=Math.max(SAVE.u,n+1);persist();
+function win(){state='over';live=false;const st=starsFor(),n=lvNum,pr=P(L.diff);pr.st[n]=Math.max(pr.st[n]||0,st);pr.hi[n]=Math.max(pr.hi[n]||0,score);pr.u=Math.max(pr.u,n+1);persist();
  sfx('win');vib([30,60,30,60,80]);confetti(COMPACT?40:120);shake=.6;
- const gw=gen;setTimeout(()=>{if(gw!==gen)return;$('ovT').textContent=L.boss?'Boss beaten!':['Level complete!','Delicious work!','Sweet victory!'][n%3];[...$('ovStars').children].forEach((s,i)=>s.className=i<st?'on':'');
-  const nw=L.boss?` Welcome to ${worldName(worldOf(n+1))}!`:'';
-  $('ovS').textContent=`Score ${fmt(score)} · best ${fmt(SAVE.hi[n])}.${nw}`;
-  setBtns(['Next level',()=>startLevel(n+1),'y'],['Replay',()=>startLevel(n)],['Levels',goHome]);showOv('over');[1,2,3].slice(0,st).forEach(i=>setTimeout(()=>sfx('star',i),300*i))},900)}
-function lose(){state='over';sfx('lose');const p=[],n=L.need;
- if(n.includes('score'))p.push(`${fmt(L.t[0]-score)} points short`);if(n.includes('jelly')&&jellyLeft>0)p.push(`${jellyLeft} jelly left`);if(n.includes('crate')&&crateLeft>0)p.push(`${crateLeft} crate${crateLeft===1?'':'s'} left`);
- if(n.includes('collect')){const s=Object.values(col).reduce((a,b)=>a+Math.max(0,b),0);if(s)p.push(`${s} sweets to collect`)}if(n.includes('drop')&&dropGot<L.drop)p.push(`${L.drop-dropGot} cherr${L.drop-dropGot===1?'y':'ies'} to drop`);
- const gl=gen;setTimeout(()=>{if(gl!==gen)return;$('ovT').textContent='Out of moves';[...$('ovStars').children].forEach(s=>s.className='');$('ovS').textContent=`So close: ${p.join(', ')}. Score ${fmt(score)}.`;
-  setBtns(extraUsed?null:['+5 moves',()=>{moves+=5;extraUsed=true;state='play';showOv(null);hud()},'y'],['Try again',()=>startLevel(lvNum)],['Levels',goHome]);showOv('over')},500)}
+ const gw=gen;setTimeout(()=>{if(gw!==gen)return;$('ovT').textContent=L.boss?tr('bossBeaten'):tr('wins')[n%3];[...$('ovStars').children].forEach((s,i)=>s.className=i<st?'on':'');
+  const nw=L.boss?tr('welcome',worldName(worldOf(n+1))):'';
+  $('ovS').textContent=tr('winScore',fmt(score),fmt(pr.hi[n]))+nw;
+  setBtns([tr('next'),()=>startLevel(n+1),'y'],[tr('replay'),()=>startLevel(n)],[tr('levels'),goHome]);showOv('over');[1,2,3].slice(0,st).forEach(i=>setTimeout(()=>sfx('star',i),300*i))},900)}
+function lose(){state='over';live=false;sfx('lose');const p=[],n=L.need;
+ if(n.includes('score'))p.push(tr('short',fmt(L.t[0]-score)));if(n.includes('jelly')&&jellyLeft>0)p.push(tr('jLeft',jellyLeft));if(n.includes('crate')&&crateLeft>0)p.push(tr('cLeft',crateLeft));
+ if(n.includes('collect')){const s=Object.values(col).reduce((a,b)=>a+Math.max(0,b),0);if(s)p.push(tr('sLeft',s))}if(n.includes('drop')&&dropGot<L.drop)p.push(tr('dLeft',L.drop-dropGot));
+ const gl=gen;setTimeout(()=>{if(gl!==gen)return;$('ovT').textContent=tr('outMoves');[...$('ovStars').children].forEach(s=>s.className='');$('ovS').textContent=tr('soClose',p.join(', '),fmt(score));
+  setBtns(extraUsed?null:[tr('plus5'),()=>{moves+=5;extraUsed=true;live=true;state='play';showOv(null);hud()},'y'],[tr('again'),()=>startLevel(lvNum)],[tr('levels'),goHome]);showOv('over')},500)}
 function setBtns(...bs){['ovA','ovB','ovC'].forEach((id,i)=>{const b=$(id),d=bs[i];b.hidden=!d;if(!d)return;b.textContent=d[0];b.onclick=d[1];b.className='btn'+(d[2]?' '+d[2]:' alt')})}
 
 /* ---------- drawing ---------- */
@@ -410,7 +435,7 @@ function shade(col,a){let v;if(col[0]==='#'){const n=parseInt(col.slice(1),16);v
 const bg=$('bg'),bx=bg.getContext('2d');let skyC=null,hillC=null,bgd=1,sw=0,sh=0;const clouds=[],sprk=[];
 function off(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*bgd));c.height=Math.max(1,Math.round(h*bgd));const x=c.getContext('2d');x.scale(bgd,bgd);return[c,x]}
 function buildScene(){sw=innerWidth;sh=innerHeight;bgd=Math.min(COMPACT?1:1.5,window.devicePixelRatio||1);bg.width=Math.round(sw*bgd);bg.height=Math.round(sh*bgd);
- const T=theme,wi=WORLDS.indexOf(T),rnd=mul(wi*131+7),k=Math.max(.35,Math.min(1.4,sh/800)),ice=T.n==='Cocoa Canyon'?'#ffe2c4':'#fff7fb';
+ const T=theme,wi=WORLDS.indexOf(T),rnd=mul(wi*131+7),k=Math.max(.35,Math.min(1.4,sh/800)),ice=WORLDS.indexOf(T)===5?'#ffe2c4':'#fff7fb';
  let x;[skyC,x]=off(sw,sh);const gr=x.createLinearGradient(0,0,0,sh);gr.addColorStop(0,shade(T.bg[0],.38));gr.addColorStop(.5,T.bg[0]);gr.addColorStop(1,T.bg[1]);x.fillStyle=gr;x.fillRect(0,0,sw,sh);
  const sx=sw*.8,sy=sh*.16,sg=x.createRadialGradient(sx,sy,0,sx,sy,Math.max(sw,sh)*.45);sg.addColorStop(0,'rgba(255,248,215,.75)');sg.addColorStop(.12,'rgba(255,240,200,.35)');sg.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=sg;x.fillRect(0,0,sw,sh);
  x.fillStyle='rgba(255,252,235,.9)';x.beginPath();x.arc(sx,sy,30*k,0,TAU);x.fill();
@@ -454,6 +479,16 @@ function shapePath(c,k,r){c.beginPath();
  else{for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5,x=Math.cos(a)*r*.5,y=Math.sin(a)*r*.5;c.moveTo(x+r*.42,y);c.arc(x,y,r*.42,0,TAU)}c.moveTo(r*.4,0);c.arc(0,0,r*.4,0,TAU)}
  c.closePath()}
 function gloss(c,r){c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(-r*.3,-r*.42,r*.26,r*.12,-.55,0,TAU);c.fill()}
+function shine(c,k,r){c.save();shapePath(c,k,r);c.clip();
+ const blob=(x,y,rx,ry,rot,a)=>{c.fillStyle=`rgba(255,255,255,${a})`;c.beginPath();c.ellipse(x*r,y*r,rx*r,ry*r,rot,0,TAU);c.fill()},dot=(x,y,z,a=.9)=>{c.fillStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(x*r,y*r,z*r,0,TAU);c.fill()};
+ if(k===1||k===3){c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=r*.1;c.beginPath();c.arc(0,k===3?r*.05:0,r*.72,.25,1.35);c.stroke();blob(-.3,k===3?-.4:-.42,.26,.12,-.55,.75);dot(-.06,-.52,.045)}
+ else if(k===0){blob(-.44,-.43,.2,.1,-.75,.75);dot(-.2,-.6,.04);blob(.42,-.5,.09,.045,.75,.45);c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=r*.08;c.beginPath();c.moveTo(r*.62,-r*.05);c.quadraticCurveTo(r*.45,r*.35,r*.1,r*.6);c.stroke()}
+ else if(k===2){c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(0,-r*.92);c.lineTo(-r*.14,-r*.28);c.lineTo(0,r*.06);c.closePath();c.fill();blob(-.15,-.22,.17,.07,-.95,.7);dot(-.02,-.64,.04)}
+ else if(k===4){c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(0,-r*.98);c.lineTo(-r*.84,0);c.lineTo(0,0);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=r*.05;c.beginPath();c.moveTo(0,-r*.55);c.lineTo(r*.47,0);c.lineTo(0,r*.55);c.lineTo(-r*.47,0);c.closePath();c.stroke();
+  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=r*.09;c.lineCap='round';c.beginPath();c.moveTo(-r*.5,-r*.2);c.lineTo(-r*.22,-r*.52);c.stroke();dot(-.1,-.66,.035)}
+ else{for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5,x=Math.cos(a)*.5-.1,y=Math.sin(a)*.5-.13;blob(x,y,.12,.055,-.6,i===0?.8:.5)}dot(-.05,-.62,.035)}
+ c.restore()}
 function drawCherry(c,r){c.lineCap='round';c.strokeStyle='#3f7a1e';c.lineWidth=r*.12;c.beginPath();c.moveTo(-r*.38,r*.15);c.quadraticCurveTo(-r*.25,-r*.6,r*.15,-r*.85);c.moveTo(r*.42,r*.2);c.quadraticCurveTo(r*.35,-r*.5,r*.15,-r*.85);c.stroke();
  c.fillStyle='#4fc23a';c.beginPath();c.ellipse(r*.42,-r*.82,r*.3,r*.13,-.4,0,TAU);c.fill();
  for(const[x,y]of[[-r*.38,r*.38],[r*.42,r*.42]]){const gr=c.createRadialGradient(x-r*.12,y-r*.14,r*.03,x,y,r*.42);gr.addColorStop(0,'#ff9aa8');gr.addColorStop(.4,'#e3122f');gr.addColorStop(1,'#7a0012');c.fillStyle=gr;c.beginPath();c.arc(x,y,r*.4,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(x-r*.13,y-r*.16,r*.11,r*.06,-.6,0,TAU);c.fill()}}
@@ -469,8 +504,7 @@ function drawCandy(c,k,s,r){c.save();c.lineJoin='round';
  if(k===1){c.strokeStyle='rgba(255,236,200,.6)';c.lineWidth=r*.07;for(let i=0;i<6;i++){const a=i*TAU/6+.3;c.beginPath();c.moveTo(Math.cos(a)*r*.16,Math.sin(a)*r*.16);c.lineTo(Math.cos(a)*r*.66,Math.sin(a)*r*.66);c.stroke()}}
  if(k===3){c.fillStyle='rgba(255,255,255,.7)';[[.3,.1],[-.2,.3],[.05,-.3],[.45,.42],[-.45,-.05]].forEach(([x,y])=>{c.beginPath();c.arc(x*r,y*r,r*.06,0,TAU);c.fill()})}
  if(s==='h'||s==='v'){c.save();shapePath(c,k,r);c.clip();c.fillStyle='rgba(255,255,255,.88)';for(const o of[-.5,0,.5]){if(s==='h')c.fillRect(-r*1.2,o*r-r*.1,r*2.4,r*.2);else c.fillRect(o*r-r*.1,-r*1.2,r*.2,r*2.4)}c.restore()}
- c.save();shapePath(c,k,r);c.clip();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=r*.1;c.beginPath();c.arc(0,0,r*.74,.25,1.35);c.stroke();c.restore();
- gloss(c,r);c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(-r*.08,-r*.5,r*.045,0,TAU);c.fill();
+ shine(c,k,r);
  if(s==='b'){c.strokeStyle='#fff';c.lineWidth=r*.13;c.setLineDash([r*.3,r*.2]);c.beginPath();c.arc(0,0,r*1.1,0,TAU);c.stroke();c.setLineDash([])}
  c.restore()}
 function sprite(k,s){const key=k+'|'+s;let sp=cache.get(key);if(sp)return sp;sp=document.createElement('canvas');sp.width=sp.height=Math.ceil(S*1.3*dpr);const c=sp.getContext('2d');c.scale(dpr,dpr);c.translate(S*.65,S*.65);c.save();c.translate(0,S*.37);c.scale(1,.3);const sg=c.createRadialGradient(0,0,0,0,0,S*.38);sg.addColorStop(0,'rgba(0,0,0,.4)');sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;c.beginPath();c.arc(0,0,S*.38,0,TAU);c.fill();c.restore();drawCandy(c,k,s,S*.41);cache.set(key,sp);return sp}
@@ -548,40 +582,44 @@ function buildGoals(){const el=$('goals');el.innerHTML='';for(const k in goalEls
  const chip=(cvs,key)=>{const s=document.createElement('span');s.className='chip';if(cvs)s.append(cvs);else s.classList.add('txt');const b=document.createElement('b');s.append(b);el.append(s);goalEls[key]=[s,b]};
  const n=L.need;if(n.includes('score'))chip(null,'score');if(n.includes('jelly'))chip(iconCanvas('jelly'),'jelly');if(n.includes('crate'))chip(iconCanvas('crate'),'crate');if(n.includes('drop'))chip(iconCanvas('cherry'),'drop');if(n.includes('collect'))for(const k in col)chip(iconCanvas('candy',+k),'c'+k);
  const t=L.t;$('tk1').hidden=!n.includes('score');$('tk1').style.left=(t[0]/t[2]*100)+'%';$('tk2').style.left=(t[1]/t[2]*100)+'%';$('tk3').style.left='calc(100% - 9px)'}
-function hud(){if(!L)return;$('lvT').textContent=(COMPACT?'Lv ':'')+lvNum;$('wT').textContent=(L.boss?'Boss · ':'')+worldName(worldOf(lvNum));$('mvT').textContent=moves;$('mvBox').classList.toggle('low',moves<=5&&state==='play');$('scT').textContent=fmt(score);
+function hud(){if(!L)return;$('lvT').textContent=(COMPACT?tr('lv'):'')+lvNum;$('wT').textContent=(L.boss?tr('boss'):'')+worldName(worldOf(lvNum));$('mvT').textContent=moves;$('mvBox').classList.toggle('low',moves<=5&&state==='play');$('scT').textContent=fmt(score);
  $('barF').style.width=Math.min(100,score/L.t[2]*100)+'%';['tk1','tk2','tk3'].forEach((id,i)=>$(id).classList.toggle('on',score>=L.t[i]));
  const set=(key,v,done)=>{const e=goalEls[key];if(!e)return;e[1].textContent=done?'✓':v;e[0].classList.toggle('done',!!done)};
- set('score',(COMPACT?'':'Goal ')+fmt(L.t[0]),score>=L.t[0]);set('jelly',jellyLeft,jellyLeft<=0);set('crate',crateLeft,crateLeft<=0);set('drop',Math.max(0,L.drop-dropGot),dropGot>=L.drop);for(const k in col)set('c'+k,Math.max(0,col[k]),col[k]<=0)}
+ set('score',(COMPACT?'':tr('goal'))+fmt(L.t[0]),score>=L.t[0]);set('jelly',jellyLeft,jellyLeft<=0);set('crate',crateLeft,crateLeft<=0);set('drop',Math.max(0,L.drop-dropGot),dropGot>=L.drop);for(const k in col)set('c'+k,Math.max(0,col[k]),col[k]<=0)}
 let tT;function toast(m,ms=2200){const t=$('toast');t.textContent=m;t.hidden=false;t.style.opacity=1;clearTimeout(tT);tT=setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.hidden=true,260)},ms)}
 
 /* ---------- menus ---------- */
 const OVS=['how','set','over','pause','home'];
 function activeOv(){return OVS.find(id=>!$(id).hidden)||null}
 function setKf(el){document.querySelectorAll('.kf').forEach(x=>x.classList.remove('kf'));if(el){el.classList.add('kf');try{el.focus({preventScroll:true})}catch(e){}el.scrollIntoView({block:'nearest'})}}
-function showOv(id){OVS.forEach(x=>$(x).hidden=x!==id);$('hud').style.visibility=id==='home'?'hidden':'';setKf(null);if(id==='home')renderHome();if(id==='set')renderSet();if(id){const b=$(id).querySelector('.cur')||$(id).querySelector('button:not([disabled]):not([hidden])');if(b&&(COMPACT||kb))setKf(id==='home'?$('playB'):b)}}
-function goHome(){state='home';applyTheme(worldOf(Math.min(SAVE.u,lvNum)));showOv('home')}
+function showOv(id){OVS.forEach(x=>$(x).hidden=x!==id);$('hud').style.visibility=id==='home'?'hidden':'';setKf(null);if(id==='home')renderHome();if(id==='set')renderSet();if(id){const b=$(id).querySelector('.cur')||$(id).querySelector('button:not([disabled]):not([hidden])');if(b&&(COMPACT||kb))setKf(id==='home'?($('resL').hidden?$('playB'):$('resL')):b)}}
+function goHome(){state='home';applyTheme(worldOf(Math.min(P().u,lvNum)));showOv('home')}
 function btnsOf(ov){return[...$(ov).querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.offsetParent)}
 function focusMove(ov,dir){if(ov==='how'){$('howCard').scrollTop+=dir*48;return}const bs=btnsOf(ov);if(!bs.length)return;let i=bs.indexOf(document.activeElement);i=i<0?0:(i+dir+bs.length)%bs.length;setKf(bs[i]);sfx('tick')}
-function renderHome(){const u=SAVE.u,maxW=worldOf(u)+1;let h='';
- for(let wi=0;wi<=maxW;wi++){let st=0;for(let n=wi*15+1;n<=wi*15+15;n++)st+=SAVE.st[n]||0;
-  h+=`<h3 class="wh">${worldName(wi)}<small>${wi*15+1>u?'Locked':st+' / 45 ★'}</small></h3><div class="grid">`;
-  for(let n=wi*15+1;n<=wi*15+15;n++){const s=SAVE.st[n]||0;h+=`<button class="lb${n===u?' cur':''}${n%15===0?' boss':''}" data-n="${n}"${n>u?' disabled':''} aria-label="Level ${n}">${n}<small>${n<u||s?'★'.repeat(s)+'☆'.repeat(3-s):''}</small></button>`}
+function renderHome(){const pr=P(),u=pr.u,maxW=worldOf(u)+1;let h='';document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===SAVE.diff));
+ for(let wi=0;wi<=maxW;wi++){let st=0;for(let n=wi*15+1;n<=wi*15+15;n++)st+=pr.st[n]||0;
+  h+=`<h3 class="wh">${worldName(wi)}<small>${wi*15+1>u?tr('locked'):st+' / 45 ★'}</small></h3><div class="grid">`;
+  for(let n=wi*15+1;n<=wi*15+15;n++){const s=pr.st[n]||0;h+=`<button class="lb${n===u?' cur':''}${n%15===0?' boss':''}" data-b="${tr('bossTag')}" data-n="${n}"${n>u?' disabled':''} aria-label="Level ${n}">${n}<small>${n<u||s?'★'.repeat(s)+'☆'.repeat(3-s):''}</small></button>`}
   h+='</div>'}
  $('worlds').innerHTML=h;
- $('playB').innerHTML=u>1?`Play level ${u}<small>${worldName(worldOf(u))} · ${SAVE.diff[0].toUpperCase()+SAVE.diff.slice(1)}</small>`:'Play';
- const total=Object.values(SAVE.st).reduce((a,b)=>a+b,0);const best=Object.values(SAVE.hi).reduce((a,b)=>a+b,0);$('totS').textContent=total?`${total} stars · best scores total ${fmt(best)}`:'Endless levels across eight sweet worlds.'}
+ const showRes=live&&!!L;$('resL').hidden=!showRes;$('resL').parentNode.classList.toggle('two',showRes);$('playB').classList.toggle('glow',!showRes);$('playB').className=showRes?'btn':'btn y glow';
+ if(showRes)$('resL').innerHTML=`${tr('resumeLevel',lvNum)}<small>${worldName(worldOf(lvNum))} · ${tr(L.diff)}</small>`;
+ $('playB').innerHTML=u>1?`${tr('playLevel',u)}<small>${worldName(worldOf(u))} · ${tr(SAVE.diff)}</small>`:tr('play');
+ const total=Object.values(pr.st).reduce((a,b)=>a+b,0);const best=Object.values(pr.hi).reduce((a,b)=>a+b,0);$('totS').textContent=total?tr('stars',total,fmt(best)):tr('endless')}
 function rstUI(open){$('rstAll').hidden=open;$('rstQ').hidden=!open;$('rstMsg').hidden=!open}
-function renderSet(){rstUI(false);document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===SAVE.diff));$('diffD').textContent=DIFF[SAVE.diff].desc;
- $('hintB').textContent=SAVE.hint?'Hints on':'Hints off';$('sndB').textContent=SAVE.snd?'Sound on':'Sound off';$('musB').textContent=SAVE.mus?'Music on':'Music off';$('vibB').textContent=SAVE.vib?'Buzz on':'Buzz off'}
+function renderSet(){rstUI(false);document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===SAVE.diff));$('diffD').textContent=tr({easy:'dEasy',normal:'dNormal',hard:'dHard'}[SAVE.diff]);
+ $('hintB').textContent=tr(SAVE.hint?'hintOn':'hintOff');$('sndB').textContent=tr(SAVE.snd?'sndOn':'sndOff');$('musB').textContent=tr(SAVE.mus?'musOn':'musOff');$('vibB').textContent=tr(SAVE.vib?'vibOn':'vibOff');document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===SAVE.lang))}
 function drawLogo(){const c=$('logo'),w=c.clientWidth,h=c.clientHeight;if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
  const list=[[0,null],[1,'h'],[2,null],[-1,'r'],[3,'b'],[-2,null],[4,null],[5,'v']],sp=Math.min(w/list.length,h*1.2),r=Math.min(h*.34,sp*.36);
  list.forEach(([k,s],i)=>{x.save();x.translate(w/2+(i-(list.length-1)/2)*sp,h/2+Math.sin(i*1.1+time*3)*h*.1);x.rotate(Math.sin(time*2+i)*.2);drawCandy(x,k,s,r);x.restore()})}
-$('playB').onclick=()=>startLevel(SAVE.u);
+$('playB').onclick=()=>startLevel(P().u);
+$('resL').onclick=()=>{if(!live||!L)return;state='play';applyTheme(worldOf(lvNum));buildBoard();showOv(null);hud();toast(tr('resumed'),1200)};
 $('worlds').onclick=e=>{const b=e.target.closest('.lb');if(b&&!b.disabled)startLevel(+b.dataset.n)};
 $('setH').onclick=()=>{setFrom='home';showOv('set')};$('setB').onclick=()=>{setFrom='pause';showOv('set')};$('setX').onclick=()=>showOv(setFrom);
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(SAVE.diff===b.dataset.d)return;SAVE.diff=b.dataset.d;persist();renderSet();if(setFrom==='pause')toast('New difficulty starts with your next level',2200)});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(SAVE.diff===b.dataset.d)return;SAVE.diff=b.dataset.d;persist();renderSet();if(!$('home').hidden){renderHome();applyTheme(worldOf(P().u))}if(!$('set').hidden&&setFrom==='pause')toast(tr('newDiff'),2200)});
 $('rstAll').onclick=()=>{rstUI(true);if(COMPACT||kb)setKf($('rstNo'))};$('rstNo').onclick=()=>{rstUI(false);if(COMPACT||kb)setKf($('rstAll'))};
-$('rstYes').onclick=()=>{SAVE.u=1;SAVE.st={};SAVE.hi={};persist();rstUI(false);toast('All progress erased. Back to level 1.',2400);setFrom='home';lvNum=1;goHome()};
+$('rstYes').onclick=()=>{SAVE.prog=null;fixSave(SAVE);persist();rstUI(false);toast(tr('erased'),2400);setFrom='home';lvNum=1;goHome()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(SAVE.lang===b.dataset.l)return;SAVE.lang=b.dataset.l;persist();applyLang();renderSet();if(L){hud();if(banner)banner.l2=worldName(worldOf(lvNum))}});
 $('hintB').onclick=()=>{SAVE.hint=SAVE.hint?0:1;if(!SAVE.hint)hint=null;persist();renderSet()};
 $('sndB').onclick=()=>{SAVE.snd=SAVE.snd?0:1;persist();renderSet()};
 $('musB').onclick=()=>{SAVE.mus=SAVE.mus?0:1;persist();renderSet()};
@@ -664,9 +702,9 @@ function resize(){COMPACT=Math.min(innerWidth,innerHeight)<=320||/[?&]r1\b/.test
 window.addEventListener('resize',resize);
 try{new ResizeObserver(resize).observe($('stage'))}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})}if(document.hidden&&state==='play'&&!activeOv())showOv('pause')});
-applyTheme(worldOf(SAVE.u));resize();showOv('home');requestAnimationFrame(frame);
+applyLang();applyTheme(worldOf(P().u));resize();showOv('home');requestAnimationFrame(frame);
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-window.__ss={drawCandy,rr,PAL,allMoves(){const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(!movable(r,c)||!movable(r2,c2))continue;const A=g[r][c],B=g[r2][c2];if(A.s==='r'||B.s==='r'||(A.s&&B.s)){out.push([{r,c},{r:r2,c:c2},99]);continue}g[r][c]=B;g[r2][c2]=A;const ok=lineAt(r,c)||lineAt(r2,c2);g[r][c]=A;g[r2][c2]=B;if(ok)out.push([{r,c},{r:r2,c:c2},r2+(A.k===-2||B.k===-2?20:0)])}return out},get prog(){return {dropGot,dropSpawned,jellyLeft,crateLeft,col}},startLevel,get g(){return g},findMove,trySwap,get state(){return state},get score(){return score},get moves(){return moves},get L(){return L},SAVE};
+window.__ss={forceWin:()=>win(),P,crateAt:(r,c)=>crate[r][c],drawCandy,rr,PAL,allMoves(){const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(!movable(r,c)||!movable(r2,c2))continue;const A=g[r][c],B=g[r2][c2];if(A.s==='r'||B.s==='r'||(A.s&&B.s)){out.push([{r,c},{r:r2,c:c2},99]);continue}g[r][c]=B;g[r2][c2]=A;const ok=lineAt(r,c)||lineAt(r2,c2);g[r][c]=A;g[r2][c2]=B;if(ok)out.push([{r,c},{r:r2,c:c2},r2+(A.k===-2||B.k===-2?20:0)])}return out},get prog(){return {dropGot,dropSpawned,jellyLeft,crateLeft,col}},startLevel,get g(){return g},findMove,trySwap,get state(){return state},get score(){return score},get moves(){return moves},get L(){return L},SAVE};
 }
 </script>
 </body>
