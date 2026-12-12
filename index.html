@@ -451,7 +451,7 @@ function gravity(){const spawn=Array(C).fill(0);let changed=true,guard=0;
  while(changed&&guard++<400){changed=false;
   for(let c=0;c<C;c++)for(let r=R-1;r>=0;r--){if(!hold(r,c)||g[r][c])continue;let rr=r-1,found=false,blocked=false;
    for(;rr>=0;rr--){if(!cell[rr][c])continue;if(crate[rr][c]||lockG[rr][c]){blocked=true;break}if(g[rr][c]){found=true;break}}
-   if(found){g[r][c]=g[rr][c];g[rr][c]=null;changed=true}else if(!blocked){spawn[c]++;g[r][c]=nc(spawnK(),null,c,-spawn[c]);changed=true}}
+   if(found){g[r][c]=g[rr][c];g[rr][c]=null;changed=true}else if(!blocked){spawn[c]++;let tp=0;while(tp<R-1&&!cell[tp][c])tp++;g[r][c]=nc(spawnK(),null,c,tp-spawn[c]);changed=true}}
   if(!changed)for(let r=R-1;r>0&&!changed;r--)for(let c=0;c<C&&!changed;c++){if(!hold(r,c)||g[r][c])continue;for(const dc of[-1,1]){const x=c+dc;if(hold(r-1,x)&&g[r-1][x]&&!lockG[r-1][x]){g[r][c]=g[r-1][x];g[r-1][x]=null;changed=true;break}}}}
  eachCell((r,c)=>{if(hold(r,c)&&!g[r][c]){const d=nc(spawnK(),null,c,r);d.born=1;g[r][c]=d;sprinkle(c+.5,r+.5,6,'#ffffff',4)}})}
 function collectCherries(){let n=0;for(let c=0;c<C;c++){const r=exitRow[c];if(r<0)continue;const d=g[r][c];if(d&&d.k===-2&&Math.abs(d.y-r)<.01){g[r][c]=null;d.die=0;dying.push(d);dropGot++;n++;score+=1000;floats.push({x:c+.5,y:r,txt:'+1,000',life:1.2});sprinkle(c+.5,r+.5,14,'#ff3355',7);bumpChip('drop');sfx('cheer');vib(40)}}if(n)hud();return n}
@@ -651,7 +651,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   if(L.drop&&r===exitRow[c]&&!crate[r][c]){ctx.fillStyle='rgba(255,216,77,.55)';ctx.beginPath();ctx.moveTo(x+S*.38,y+S*.92);ctx.lineTo(x+S*.62,y+S*.92);ctx.lineTo(x+S*.5,y+S*1.04);ctx.fill()}
   const hp=hint&&(isAt(hint[0],r,c)||isAt(hint[1],r,c));
   if(isAt(sel,r,c)||hp){ctx.fillStyle=`rgba(255,216,77,${hp?.25+.2*Math.sin(time*6):.45})`;ctx.fillRect(x,y,S,S)}});
- ctx.save();ctx.beginPath();ctx.rect(ox-6,oy,bw+12,bh+8);ctx.clip();
+ ctx.save();ctx.beginPath();{const p=S*.07;eachCell((r,c)=>{if(cell[r][c])ctx.rect(ox+c*S-p,oy+r*S-p,S+p*2,S+p*2)})}ctx.clip();
  const wig=Math.sin(time*3)>0?Math.sin(time*30)*S*.04:0;
  eachCell((r,c)=>{const d=g[r][c];if(!d)return;const s=1+d.born*.35,sq=d.land*.14,ex=hint&&(isAt(hint[0],r,c)||isAt(hint[1],r,c))?wig:0,pulse=d.s==='r'?Math.sin(time*4)*.04:0;drawC(d,s+sq*.6+pulse,s-sq+pulse,ex,d.s==='r'?time*.8:0)});
  for(const d of dying){const s=(1-d.die)*(1+d.die*.5);drawC(d,s,s,0,d.die*2)}
@@ -1036,7 +1036,7 @@ function runSplash(){if(!spEl)return;splashOn=true;spT0=spLast=performance.now()
 if(!SAVE.bfix2){SAVE.bfix2=1;delete SAVE.bfix;SAVE.banked={};for(const d in DIFF){const st=(SAVE.prog[d]||{}).st||{};let tot=0;for(const lv in st){tot+=st[lv]|0;SAVE.banked[d+':'+lv]=st[lv]|0}SAVE.bankD[d]=Math.max(SAVE.bankD[d]|0,tot%REW[d].chest)}persist()}
 for(const d in DIFF)SAVE.bankD[d]=Math.min(SAVE.bankD[d]|0,REW[d].chest);applyLang();applyTheme(worldOf(P().u));checkUnlocks();resize();showOv('home');requestAnimationFrame(frame);runSplash();
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-window.__ss={useHammer,pickBoost,openBag,openSpin,doSpin,chestFor,autoChests,get SAVE(){return SAVE},get tool(){return tool},drawDesign,setKinds,work:()=>{const r={ms:+(workMs/Math.max(1,workN)).toFixed(1),frames:workN};workMs=workN=0;return r},forceWin:()=>win(),P,crateAt:(r,c)=>crate[r][c],drawCandy,rr,PAL,allMoves(){const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(!movable(r,c)||!movable(r2,c2))continue;const A=g[r][c],B=g[r2][c2];if(A.s==='r'||B.s==='r'||(A.s&&B.s)){out.push([{r,c},{r:r2,c:c2},99]);continue}g[r][c]=B;g[r2][c2]=A;const ok=lineAt(r,c)||lineAt(r2,c2);g[r][c]=A;g[r2][c2]=B;if(ok)out.push([{r,c},{r:r2,c:c2},r2+(A.k===-2||B.k===-2?20:0)])}return out},get prog(){return {dropGot,dropSpawned,jellyLeft,crateLeft,col}},startLevel,get g(){return g},findMove,trySwap,get state(){return state},get score(){return score},get moves(){return moves},get L(){return L},SAVE};
+window.__ss={useHammer,pickBoost,openBag,openSpin,doSpin,chestFor,autoChests,get SAVE(){return SAVE},get tool(){return tool},drawDesign,setKinds,work:()=>{const r={ms:+(workMs/Math.max(1,workN)).toFixed(1),frames:workN};workMs=workN=0;return r},forceWin:()=>win(),P,refillTest:()=>{for(let r=0;r<5;r++)for(let c=0;c<C;c++)if(g[r][c])g[r][c]=null;gravity()},crateAt:(r,c)=>crate[r][c],drawCandy,rr,PAL,allMoves(){const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(!movable(r,c)||!movable(r2,c2))continue;const A=g[r][c],B=g[r2][c2];if(A.s==='r'||B.s==='r'||(A.s&&B.s)){out.push([{r,c},{r:r2,c:c2},99]);continue}g[r][c]=B;g[r2][c2]=A;const ok=lineAt(r,c)||lineAt(r2,c2);g[r][c]=A;g[r2][c2]=B;if(ok)out.push([{r,c},{r:r2,c:c2},r2+(A.k===-2||B.k===-2?20:0)])}return out},get prog(){return {dropGot,dropSpawned,jellyLeft,crateLeft,col}},startLevel,get g(){return g},findMove,trySwap,get state(){return state},get score(){return score},get moves(){return moves},get L(){return L},SAVE};
 }
 </script>
 </body>
