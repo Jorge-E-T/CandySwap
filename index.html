@@ -50,7 +50,8 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 .r1 #toolBar{font-size:10px;padding:2px 2px 2px 8px;top:2px;gap:4px}.r1 #toolBar button{min-height:22px;padding:2px 6px;font-size:10px}
 .r1 #invRow{gap:3px;margin-top:5px}.r1 .inv{font-size:11px;padding:1px 6px 1px 1px}.r1 .inv canvas{width:16px;height:16px}
 .r1 .pz{min-width:58px;padding:4px}.r1 .pz canvas{width:34px;height:34px}.r1 .pz b{font-size:14px}.r1 .pz small{display:none}.r1 #przItems{gap:4px;margin:6px 0}
-.r1 #wheel{width:150px;height:150px;margin:2px auto}
+#wheel{flex:0 0 auto;aspect-ratio:1/1;max-width:100%}.spinBtns{display:flex;gap:8px}.spinBtns .btn{flex:1;min-width:0}
+.r1 #wheel{width:min(150px,calc(var(--H) - 128px));height:auto;margin:0 auto}.r1 #spin .card{display:flex;flex-direction:column;justify-content:center;overflow:hidden}.r1 #spin h2{margin:0}.r1 #spinMsg{margin:2px 0 0}.r1 .spinBtns{gap:6px}.r1 .spinBtns .btn{margin-top:4px}
 .lite .pz{animation:none}
 .lite .ov{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,4,18,.78)}.lite .glow,.lite .lb.cur,.lite .mv.low{animation:none!important}.lite .card{animation:none}.lite #splash.out{filter:none}
 #splash{position:fixed;inset:0;z-index:30;background:#5a1238;transition:opacity .9s ease,transform .9s ease,filter .9s ease}#splash canvas{width:100%;height:100%;display:block}#splash.out{opacity:0;transform:scale(1.08);filter:blur(6px);pointer-events:none}
@@ -217,9 +218,8 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 <div class="ov" id="spin" hidden><div class="card">
  <h2 data-t="daily">Daily spin</h2>
  <canvas id="wheel"></canvas>
- <button class="btn y glow" id="spinGo" data-t="spin">Spin!</button>
  <p id="spinMsg"></p>
- <button class="btn alt" id="spinX" data-t="close">Close</button>
+ <div class="row spinBtns"><button class="btn y glow" id="spinGo" data-t="spin">Spin!</button><button class="btn alt" id="spinX" data-t="close">Close</button></div>
 </div></div>
 
 <div class="ov" id="chestO" hidden><div class="card">
@@ -610,7 +610,10 @@ function drawDesign(c,k,s,r){if(k===6&&!c.__lay){const m=c.getTransform(),sc=Mat
  shine(c,k,r);
  if(s==='b'){c.strokeStyle='#fff';c.lineWidth=r*.13;c.setLineDash([r*.3,r*.2]);c.beginPath();c.arc(0,0,r*1.1,0,TAU);c.stroke();c.setLineDash([])}
  c.restore()}
-function sprite(k,s){const key=k+'|'+s;let sp=cache.get(key);if(sp)return sp;sp=document.createElement('canvas');sp.width=sp.height=Math.ceil(S*1.3*dpr);const c=sp.getContext('2d');c.scale(dpr,dpr);c.translate(S*.65,S*.65);c.save();c.translate(0,S*.37);c.scale(1,.3);const sg=c.createRadialGradient(0,0,0,0,0,S*.38);sg.addColorStop(0,'rgba(0,0,0,.4)');sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;c.beginPath();c.arc(0,0,S*.38,0,TAU);c.fill();c.restore();drawCandy(c,k,s,S*.41);cache.set(key,sp);return sp}
+function sprite(k,s){const key=k+'|'+s;let sp=cache.get(key);if(sp)return sp;sp=document.createElement('canvas');sp.width=sp.height=Math.ceil(S*1.3*dpr);const c=sp.getContext('2d');c.scale(dpr,dpr);c.translate(S*.65,S*.65);c.save();c.translate(0,S*.37);c.scale(1,.3);const sg=c.createRadialGradient(0,0,0,0,0,S*.38);sg.addColorStop(0,'rgba(0,0,0,.4)');sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;c.beginPath();c.arc(0,0,S*.38,0,TAU);c.fill();c.restore();drawCandy(c,k,s,S*.41);vivid(sp);cache.set(key,sp);return sp}
+const R1UA=/rabbit|r1/i.test(navigator.userAgent),VF='saturate(1.5) contrast(1.12) brightness(.97)';
+function vivid(cv){if(!(COMPACT||R1UA)||!cv||!cv.width)return;try{const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const tx=t.getContext('2d');if(!('filter' in tx))return;tx.filter=VF;tx.drawImage(cv,0,0);const c=cv.getContext('2d');c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(t,0,0);c.restore()}catch(e){}}
+{const _bs=buildScene;buildScene=function(){_bs.apply(this,arguments);vivid(skyC);vivid(hillC)};const _bb=buildBoard;buildBoard=function(){_bb.apply(this,arguments);vivid(boardC)}}
 function drawC(d,sx,sy,ex=0,rot=0){const sp=sprite(d.k,d.s),z=S*1.3,cx=ox+(d.x+.5)*S+ex,cy=oy+(d.y+.5)*S+(1-sy)*z*.3;
  if(rot){ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);ctx.drawImage(sp,-z*sx/2,-z*sy/2,z*sx,z*sy);ctx.restore()}else ctx.drawImage(sp,cx-z*sx/2,cy-z*sy/2,z*sx,z*sy)}
 function drawCrate(c,x,y,s,h){const p=s*.06;rr(c,x+p,y+p,s-2*p,s-2*p,s*.12);c.fillStyle=h>2?'#a86a36':'#c98a4b';c.fill();c.lineWidth=s*.06;c.strokeStyle='#6a3e17';c.stroke();
@@ -804,7 +807,7 @@ let SEG=REW.normal.seg;const SEGC=['#ff5fa8','#5ff0c2','#ffd84d','#b56cff','#ff9
 let wheelRot=0,spinning=false;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function spinWait(){const last=SAVE.spinD[SAVE.diff];if(!last)return 0;const[y,m,d]=last.split('-').map(Number),t=new Date(),days=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(y,m-1,d))/864e5);return Math.max(0,REW[SAVE.diff].spinDays-days)}
-function drawWheel(){const c=$('wheel'),w=c.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=c.height=Math.round(w*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,w);
+function drawWheel(){const c=$('wheel'),w=Math.min(c.clientWidth,c.clientHeight||c.clientWidth);if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=c.height=Math.round(w*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,w);
  const R0=w/2-6,cx=w/2,cy=w/2+3,seg=TAU/SEG.length;x.save();x.translate(cx,cy);x.rotate(wheelRot);
  SEG.forEach(([b,n],i)=>{const a0=-Math.PI/2+i*seg,a1=a0+seg;x.beginPath();x.moveTo(0,0);x.arc(0,0,R0,a0,a1);x.closePath();const gg=x.createRadialGradient(0,0,R0*.2,0,0,R0);gg.addColorStop(0,shade(SEGC[i],.35));gg.addColorStop(1,SEGC[i]);x.fillStyle=gg;x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.8)';x.stroke();
   x.save();x.rotate(a0+seg/2+Math.PI/2);x.translate(0,-R0*.62);drawBoost(x,b,R0*.17);x.fillStyle='#3a0a25';x.font=`700 ${Math.max(10,R0*.11)}px Fredoka,sans-serif`;x.textAlign='center';x.fillText(b==='all'?tr('jackpot')+(n>1?' ×'+n:''):'×'+n,0,R0*.3);x.restore()});
