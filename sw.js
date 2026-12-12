@@ -1,5 +1,5 @@
 // Candy Swap offline support: keeps the game playable without a connection.
-const CACHE = 'candyswap-v30';
+const CACHE = 'candyswap-v33';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon-48.png'];
 self.addEventListener('install', e => {
