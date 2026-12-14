@@ -70,7 +70,7 @@ button:focus-visible,.kf{outline:3px solid var(--lemon)!important;outline-offset
 #bagN{position:absolute;top:-5px;right:-5px;font-style:normal;font-size:11px;font-weight:700;background:var(--lemon);color:#4a1300;border-radius:99px;padding:1px 5px;min-width:18px;text-align:center}#bagN:empty{display:none}
 .lvl{line-height:1.05}.lvl small{display:block;font-size:12px;opacity:.8;white-space:nowrap}.lvl b{font-size:22px}
 #goals{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 10px 2px 3px;font-weight:600;font-size:16px;white-space:nowrap;transition:background .3s}
+.chip b{display:inline-block;text-align:center;font-variant-numeric:tabular-nums}.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 10px 2px 3px;font-weight:600;font-size:16px;white-space:nowrap;transition:background .3s}
 .chip canvas{width:26px;height:26px}.chip.txt{padding:4px 12px}
 .chip.done{background:var(--mint);color:#063a2a}
 .chip.bump{animation:bump .3s}@keyframes bump{50%{transform:scale(1.25)}}
@@ -393,7 +393,7 @@ function startLevel(n){
  for(let t=0;t<40;t++){eachCell((r,c)=>{if(!hold(r,c)){g[r][c]=null;return}let k,q=0;do{k=rk()}while(q++<30&&((c>1&&g[r][c-1]&&g[r][c-2]&&g[r][c-1].k===k&&g[r][c-2].k===k)||(r>1&&g[r-1][c]&&g[r-2][c]&&g[r-1][c].k===k&&g[r-2][c].k===k)));g[r][c]=nc(k,null,c,r-R-1-c*.12)});if(findMove())break}
  if(L.drop){const cs=[];for(let c=0;c<C;c++)for(let r=0;r<R;r++)if(hold(r,c)&&!lockG[r][c]&&r<exitRow[c]){cs.push([r,c]);break}if(cs.length){const[r,c]=cs[Math.floor(Math.random()*cs.length)];g[r][c].k=-2;dropSpawned=1}}
  if(!hold(cursor.r,cursor.c))stepCursor(1);
- buildBoard();state='play';showOv(null);buildGoals();hud();
+ buildBoard();state='play';showOv(null);buildGoals();hud();lockGoals();
  banner={t:0,dur:2.6,l1:(L.boss?tr('boss'):'')+tr('level')+n,l2:worldName(worldOf(n)),l3:goalText()};
  if(n===1)setTimeout(()=>{if(lvNum===1&&state==='play')toast(tr('tutorial'),3500)},2400);
  if(L.bonus){delete SAVE.sugar[L.diff];persist()}
@@ -707,7 +707,8 @@ function frame(now){requestAnimationFrame(frame);if(LITE&&now-lastDraw<31)return
 const goalEls={};
 function iconCanvas(kind,k){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');
  if(kind==='candy'){x.translate(24,24);drawCandy(x,k,null,18)}else if(kind==='cherry'){x.translate(24,26);drawCandy(x,-2,null,20)}else if(kind==='jelly'){rr(x,6,6,36,36,9);x.fillStyle='#ff78c8';x.fill();x.lineWidth=3;x.strokeStyle='#ffd7f0';x.stroke()}else drawCrate(x,2,2,44,1);return c}
-function buildGoals(){const el=$('goals');el.innerHTML='';for(const k in goalEls)delete goalEls[k];
+function lockGoals(){const el=$('goals');for(const k in goalEls){const b=goalEls[k][1];b.style.minWidth='';b.style.minWidth=Math.ceil(b.getBoundingClientRect().width)+'px'}el.style.minHeight='';el.style.minHeight=Math.ceil(el.getBoundingClientRect().height)+'px'}
+function buildGoals(){const el=$('goals');el.innerHTML='';el.style.minHeight='';for(const k in goalEls)delete goalEls[k];
  const chip=(cvs,key)=>{const s=document.createElement('span');s.className='chip';if(cvs)s.append(cvs);else s.classList.add('txt');const b=document.createElement('b');s.append(b);el.append(s);goalEls[key]=[s,b]};
  const n=L.need;if(n.includes('score'))chip(null,'score');if(n.includes('jelly'))chip(iconCanvas('jelly'),'jelly');if(n.includes('crate'))chip(iconCanvas('crate'),'crate');if(n.includes('drop'))chip(iconCanvas('cherry'),'drop');if(n.includes('collect'))for(const k in col)chip(iconCanvas('candy',+k),'c'+k);
  const t=L.t;$('tk1').hidden=!n.includes('score');$('tk1').style.left=(t[0]/t[2]*100)+'%';$('tk2').style.left=(t[1]/t[2]*100)+'%';$('tk3').style.left='calc(100% - 9px)'}
